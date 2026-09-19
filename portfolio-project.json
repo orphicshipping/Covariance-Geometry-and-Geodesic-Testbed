@@ -1,0 +1,23 @@
+{
+  "schema": "portfolio-project-v1",
+  "project": "Covariance-Geometry-and-Geodesic-Testbed",
+  "status": "planned",
+  "claim_scope": "spd-matrix-geometry",
+  "first_reference_objects": [
+    "analytic-diagonal-spd-pair",
+    "conditioned-three-dimensional-spd-pair"
+  ],
+  "required_evidence": [
+    "input-declaration",
+    "eigenvalue-margins",
+    "metric-declaration",
+    "invariant-checks",
+    "tolerance-budget",
+    "canonical-artifact-digest"
+  ],
+  "does_not_own": [
+    "state-estimation",
+    "surface-geodesics",
+    "stability-certification"
+  ]
+}
