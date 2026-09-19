@@ -36,7 +36,7 @@ measured.
 
 It is independent of the surface-geometry chain formed by the
 [Flat-Torus Geodesic Reference](https://github.com/giasonpooni/Flat-Torus-Geodesic-Reference),
-[Curved-Surface Geodesic Sensitivity](https://github.com/giasonpooni/Curved-Surface-Geodesic-Sensitivity),
+[Curved-Surface Geodesic Sensitivity](https://github.com/giasonpooni/Curved-Surface-Geodesic-Sensitivity-Runtime),
 and [Intrinsic Surface Geodesics Testbed](https://github.com/giasonpooni/Intrinsic-Surface-Geodesics-Testbed).
 Its future connection to the [Construction State Estimator](https://github.com/giasonpooni/Construction-State-Estimator-for-BIM)
 must be through versioned covariance artifacts, not shared internal state.
