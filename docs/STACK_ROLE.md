@@ -14,6 +14,22 @@ This component owns **geometry of covariance matrices**. The [stack map](https:/
 
 This scaffold is distinct from the implemented covariance transport in JSPT and CIW. It does not provide filtering, calibration or an SPD-geodesic library.
 
+## Declared evidence boundary
+
+```mermaid
+flowchart TD
+I["Proposed matrix input declaration"] -. "required evidence" .-> E["Declared evidence boundary"]
+  C["Metric, coordinates and frame"] -. "declared convention" .-> E
+  D["Eigenvalue margins and invariant checks"] -. "required evidence" .-> E
+  B["Tolerance budget and artifact digest"] -. "required evidence" .-> E
+  E -. "not implemented" .-> N["No numerical admission or result"]
+  J["JSPT covariance transport"] -. "separate implemented role" .-> C
+```
+
+Dotted arrows describe declared evidence obligations and a separate component role; none is an implemented numerical flow or admission gate. A covariance requires ordered quantities, units and frame meaning, while a matrix-geodesic experiment also requires an explicit metric. Metadata tests do not evaluate eigenvalue margins, establish calibration or validate an SPD-geodesic algorithm. JSPT transport remains a separate implemented responsibility.
+
+[Instrumentation diagram atlas](https://github.com/giasonpooni/Computational-Instrumentation-Workbench/blob/main/docs/DIAGRAMS.md).
+
 ## Interoperability
 
 Integrations use the component's documented contract and an explicit adapter. They preserve source observations, ordered quantities, units, coordinate/frame meaning, time semantics, missingness and declared uncertainty where applicable. An unimplemented field or conversion must be reported as unsupported rather than silently inferred.
