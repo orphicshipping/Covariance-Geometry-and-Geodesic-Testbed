@@ -1,41 +1,64 @@
 # Covariance Geometry and Geodesic Testbed
 
-Part of **Notation Systems' computational instrumentation and evidence infrastructure** for industrial and cyber-physical systems.
+Part of **Notation Systems' computational instrumentation and evidence infrastructure**.
 
-[Stack map](https://github.com/giasonpooni/Computational-Instrumentation-Workbench/blob/main/docs/STACK.md) · [Component role and interfaces](docs/STACK_ROLE.md)
+**Status: bounded executable reference.** Computes affine-invariant Riemannian distance and sampled geodesics between explicitly declared symmetric positive-definite (SPD) covariance matrices. It does not establish calibration, estimator quality, physical accuracy or permission to admit a state estimate.
 
-**Status: planned.** Research scaffold concerning geometry of symmetric positive-definite covariance matrices.
-This repository does not yet provide a covariance-processing library.
+[Stack map](https://github.com/giasonpooni/Computational-Instrumentation-Workbench/blob/main/docs/STACK.md) Â· [Component boundary](docs/STACK_ROLE.md) Â· [Numerical contract](docs/SCOPE.md)
 
-The current contents are a project declaration, scope documentation and scaffold
-checks. Those checks validate repository metadata and status; they do not
-validate a numerical algorithm or establish physical accuracy.
+For SPD matrices A and B, the implemented formulas are:
 
-## Scaffold status and declared subject
+```text
+C = A^(-1/2) B A^(-1/2)
+d(A,B) = sqrt(sum(log(eigenvalues(C))^2))
+P(t) = A^(1/2) C^t A^(1/2),  0 <= t <= 1
+```
+
+All matrix powers use symmetric eigendecomposition with NumPy **2.4.3** and binary64 arithmetic. Inputs require exact symmetry and strict eigenvalue margins. No input projection, eigenvalue clipping or regularization is offered. Bounded averaging of computed roundoff asymmetry is explicitly recorded.
 
 ```mermaid
-flowchart TD
-M["Project declaration"] --> C["Metadata and status checks"]
-  R["README planned status"] --> C
-  C --> O["Scaffold test outcome"]
-  I["SPD matrices and declared metric"] -. "proposed subject" .-> M
-  M -. "not implemented" .-> N["No covariance-geometry engine"]
-  N -. "no executable connection" .-> W["Workbench integration unavailable"]
+flowchart LR
+I[Declared matrices, metric, coordinates and settings] --> V[SPD and condition checks]
+V --> G[Affine-invariant distance and geodesic]
+G --> C[Endpoints, constant speed and log-determinant checks]
+C --> R[Retained request, numerical evidence and artifact digest]
 ```
 
-Solid arrows show only the implemented scaffold tests. Dotted arrows mark the declared research subject and absent numerical boundaries. Passing metadata checks does not validate an algorithm, produce a scientific result or admit evidence into the workbench.
+## Run
 
-[Instrumentation diagram atlas](https://github.com/giasonpooni/Computational-Instrumentation-Workbench/blob/main/docs/DIAGRAMS.md).
-
-## Check the scaffold
+Requires Python 3.11 or newer.
 
 ```sh
-python -m unittest discover -s tests -v
+python -m pip install .
+python -m covariance_geometry < examples/request.json
 ```
 
-See [scope and exclusions](docs/SCOPE.md) and
-[contributor invariants](CONTRIBUTING.md).
+The example has distance `sqrt(2) * log(4)` and midpoint `diag(2,8)`. The CLI reads one bounded JSON request and emits one finite JSON result. Refusals exit with code 2 and a JSON diagnostic on stderr.
 
-## License
+```python
+import json
+from covariance_geometry import run, validate_request, validate_result
+
+request = json.load(open("examples/request.json", encoding="utf-8"))
+validate_request(request)
+result = run(request)
+validate_result(result)
+```
+
+Results retain the original request, eigenvalues and margins, conditioning, residuals and budgets, roundoff handling, and a canonical SHA-256 digest. The digest identifies content; it does not authenticate a producer. `validate_result` recomputes the same algorithm and exact artifact on the current runtime. Identical bits across different BLAS implementations are not promised.
+
+## Verification
+
+```sh
+python -m pip install "numpy==2.4.3" "setuptools>=77" wheel
+PYTHONPATH=src python -m unittest discover -s tests -v
+python scripts/check_installed.py
+```
+
+On PowerShell, set `$env:PYTHONPATH='src'` for source tests. The installed-wheel gate builds the package and reruns numerical and CLI tests outside the source tree. Tests include analytic diagonal and rotated commuting cases, nonorthogonal congruence invariance, the independent midpoint relation `X A^-1 X = B`, reversal, endpoint and constant-speed checks, strict refusals and resealed artifact tampering. CI runs those checks on Linux and Windows.
+
+This provider is available to an explicit CIW adapter; it does not itself create a workbench session, perform sensor fusion or admit evidence.
+
+The metric is documented by [Geomstats' affine SPD metric](https://geomstats.github.io/api/geomstats.geometry.html#geomstats.geometry.spd_matrices.SPDAffineMetric). See also [NumPy's symmetric eigensolver](https://numpy.org/doc/2.4/reference/generated/numpy.linalg.eigh.html).
 
 MIT. See [LICENSE](LICENSE).

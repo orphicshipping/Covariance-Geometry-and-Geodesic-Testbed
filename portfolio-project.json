@@ -1,7 +1,10 @@
 {
   "schema": "portfolio-project-v1",
   "project": "Covariance-Geometry-and-Geodesic-Testbed",
-  "status": "planned",
+  "status": "bounded-reference",
+  "operation": "affine-invariant-geodesic-v1",
+  "request_schema": "covariance-geometry-request-v1",
+  "result_schema": "covariance-geometry-result-v1",
   "claim_scope": "spd-matrix-geometry",
   "required_evidence": [
     "input-declaration",

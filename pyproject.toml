@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "notation-covariance-geometry"
+version = "0.1.0"
+description = "Bounded affine-invariant geometry of declared SPD covariance matrices"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = ["numpy==2.4.3"]
+
+[project.scripts]
+covariance-geometry = "covariance_geometry.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
