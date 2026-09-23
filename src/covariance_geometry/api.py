@@ -90,13 +90,15 @@ def _spectrum(matrix, settings, label, *, covariance=True):
     if condition > settings["condition_limit"]:
         raise ValueError(label + " exceeds the declared condition limit")
     residual = float(np.linalg.norm(matrix @ vectors - vectors * eigenvalues, ord="fro"))
-    budget = settings["absolute_tolerance"] + settings["relative_tolerance"] * float(np.linalg.norm(matrix, ord="fro"))
+    matrix_frobenius = float(np.linalg.norm(matrix, ord="fro"))
+    budget = settings["absolute_tolerance"] + settings["relative_tolerance"] * matrix_frobenius
     if residual > budget:
         raise ValueError(label + " eigendecomposition exceeds the declared residual budget")
     evidence = {"eigenvalues": eigenvalues.tolist(), "minimum_eigenvalue": float(eigenvalues[0]),
         "maximum_eigenvalue": float(eigenvalues[-1]), "eigenvalue_floor": float(floor),
         "eigenvalue_margin": float(eigenvalues[0] - floor), "condition_number": condition,
         "log_determinant": float(np.sum(np.log(eigenvalues))),
+        "matrix_frobenius": matrix_frobenius,
         "decomposition_residual": residual, "decomposition_budget": float(budget)}
     return eigenvalues, vectors, evidence
 
@@ -148,11 +150,13 @@ def _symmetric(matrix, settings, stage, records):
     if not np.all(np.isfinite(matrix)):
         raise ValueError(stage + " produced nonfinite matrix entries")
     asymmetry = float(np.max(np.abs(matrix - matrix.T)))
-    budget = settings["symmetry_tolerance"] * max(1.0, float(np.linalg.norm(matrix, ord="fro")))
+    matrix_frobenius = float(np.linalg.norm(matrix, ord="fro"))
+    budget = settings["symmetry_tolerance"] * max(1.0, matrix_frobenius)
     if asymmetry > budget:
         raise ValueError(stage + " has asymmetry beyond the declared roundoff budget")
     symmetric = (matrix + matrix.T) * 0.5
-    records.append({"stage": stage, "max_asymmetry": asymmetry, "allowed_asymmetry": float(budget),
+    records.append({"stage": stage, "matrix_frobenius": matrix_frobenius,
+        "max_asymmetry": asymmetry, "allowed_asymmetry": float(budget),
         "averaging_adjustment_frobenius": float(np.linalg.norm(matrix - symmetric, ord="fro"))})
     return symmetric
 

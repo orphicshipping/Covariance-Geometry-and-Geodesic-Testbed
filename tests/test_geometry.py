@@ -141,6 +141,25 @@ class NumericalTests(unittest.TestCase):
             self.assertLessEqual(record["max_asymmetry"], record["allowed_asymmetry"])
             self.assertGreaterEqual(record["averaging_adjustment_frobenius"], 0)
 
+    def test_recorded_scales_bind_every_decomposition_and_roundoff_budget(self):
+        value = noncommuting()
+        result = run(value)
+        settings = value["settings"]
+        spectra = list(result["input_evidence"].values()) + [sample["spectrum"] for sample in result["samples"]]
+        for spectrum in spectra:
+            self.assertGreater(spectrum["matrix_frobenius"], 0)
+            self.assertEqual(spectrum["decomposition_budget"], settings["absolute_tolerance"] +
+                             settings["relative_tolerance"] * spectrum["matrix_frobenius"])
+        for name in ("covariance_a", "covariance_b"):
+            self.assertEqual(result["input_evidence"][name]["matrix_frobenius"],
+                             float(np.linalg.norm(value[name], ord="fro")))
+        for sample in result["samples"]:
+            self.assertEqual(sample["spectrum"]["matrix_frobenius"],
+                             float(np.linalg.norm(sample["covariance"], ord="fro")))
+        for record in result["evidence"]["roundoff_symmetry"]:
+            self.assertEqual(record["allowed_asymmetry"], settings["symmetry_tolerance"] *
+                             max(1.0, record["matrix_frobenius"]))
+
 
 class RefusalTests(unittest.TestCase):
     def test_matrix_refusal_battery(self):
