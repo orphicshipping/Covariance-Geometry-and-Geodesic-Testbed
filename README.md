@@ -4,7 +4,7 @@ Part of **Notation Systems' computational instrumentation and evidence infrastru
 
 **Status: bounded executable reference.** Computes affine-invariant Riemannian distance and sampled geodesics between explicitly declared symmetric positive-definite (SPD) covariance matrices. It does not establish calibration, estimator quality, physical accuracy or permission to admit a state estimate.
 
-[Stack map](https://github.com/giasonpooni/Computational-Instrumentation-Workbench/blob/main/docs/STACK.md) Â· [Component boundary](docs/STACK_ROLE.md) Â· [Numerical contract](docs/SCOPE.md)
+[Notations Engineering Terminal (CIW)](https://github.com/giasonpooni/Notations-Engineering-Terminal) · [Stack map](https://github.com/giasonpooni/Notations-Engineering-Terminal/blob/main/docs/STACK.md) · [Component boundary](docs/STACK_ROLE.md) · [Numerical contract](docs/SCOPE.md)
 
 For SPD matrices A and B, the implemented formulas are:
 
@@ -57,7 +57,7 @@ python scripts/check_installed.py
 
 On PowerShell, set `$env:PYTHONPATH='src'` for source tests. The installed-wheel gate builds the package and reruns numerical and CLI tests outside the source tree. Tests include analytic diagonal and rotated commuting cases, nonorthogonal congruence invariance, the independent midpoint relation `X A^-1 X = B`, reversal, endpoint and constant-speed checks, strict refusals and resealed artifact tampering. CI runs those checks on Linux and Windows.
 
-This provider is available to an explicit CIW adapter; it does not itself create a workbench session, perform sensor fusion or admit evidence.
+This provider is available to an explicit adapter in **Notations Engineering Terminal**, the existing CIW workbench; it does not itself create a workbench session, perform sensor fusion or admit evidence.
 
 The metric is documented by [Geomstats' affine SPD metric](https://geomstats.github.io/api/geomstats.geometry.html#geomstats.geometry.spd_matrices.SPDAffineMetric). See also [NumPy's symmetric eigensolver](https://numpy.org/doc/2.4/reference/generated/numpy.linalg.eigh.html).
 
