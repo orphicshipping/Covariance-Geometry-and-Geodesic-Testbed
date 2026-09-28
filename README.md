@@ -1,4 +1,25 @@
-# Covariance Geometry and Geodesic Testbed
+# Uncertainty Geometry
+
+**Compare covariance matrices and interpolate between them using a declared matrix geometry.**
+
+| NET micro-tool | Identity and scope |
+| --- | --- |
+| User-facing name | **Uncertainty Geometry** |
+| Proposed NET operation family | `uncertainty.geometry` |
+| Implementation repository | `Covariance-Geometry-and-Geodesic-Testbed` |
+| Existing import and CLI module | `covariance_geometry` |
+| Current boundary | Affine-invariant distance and sampled geodesics between strictly SPD matrices |
+
+`uncertainty.geometry` is the agreed NET-facing name, not a newly installed
+command. Use the existing JSON and Python interfaces below. This tool handles
+covariance-matrix geometry; **Sensitivity** handles Jacobian-based covariance
+propagation and **Calibration** handles measurement calibration. Singular,
+unknown or invalid covariance is not silently converted to an SPD input.
+
+NET owns session composition and dispatch; this provider retains its numerical
+metric and validation rules. Evidence, operation specifications, execution
+attempts and verification records remain distinct. Repository URLs, imports,
+request/result contracts, digests and licence terms are unchanged.
 
 Part of **Notation Systems' computational instrumentation and evidence infrastructure**.
 
