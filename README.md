@@ -39,7 +39,7 @@ As the parent organization, it operates through three divisions:
 
 **Status: bounded executable reference.** Computes affine-invariant Riemannian distance and sampled geodesics between explicitly declared symmetric positive-definite (SPD) covariance matrices. It does not establish calibration, estimator quality, physical accuracy or permission to admit a state estimate.
 
-[Notations Engineering Terminal (CIW)](https://github.com/giasonpooni/Notations-Engineering-Terminal) · [Stack map](https://github.com/giasonpooni/Notations-Engineering-Terminal/blob/main/docs/STACK.md) · [Component boundary](docs/STACK_ROLE.md) · [Numerical contract](docs/SCOPE.md)
+[Notations Engineering Terminal (CIW)](https://github.com/atomtrapping/Notations-Systems-Terminal) · [Stack map](https://github.com/atomtrapping/Notations-Systems-Terminal/blob/main/docs/STACK.md) · [Component boundary](docs/STACK_ROLE.md) · [Numerical contract](docs/SCOPE.md)
 
 For SPD matrices A and B, the implemented formulas are:
 

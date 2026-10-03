@@ -1,6 +1,6 @@
 # Covariance geometry in the instrumentation stack
 
-Notation Systems develops computational instrumentation and evidence infrastructure. This component owns bounded numerical geometry of declared SPD covariance matrices. [Stack map](https://github.com/giasonpooni/Computational-Instrumentation-Workbench/blob/main/docs/STACK.md).
+Notation Systems develops computational instrumentation and evidence infrastructure. This component owns bounded numerical geometry of declared SPD covariance matrices. [Stack map](https://github.com/atomtrapping/Notations-Systems-Terminal/blob/main/docs/STACK.md).
 
 | Property | Implemented boundary |
 | --- | --- |
