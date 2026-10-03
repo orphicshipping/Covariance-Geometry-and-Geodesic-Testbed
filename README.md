@@ -23,15 +23,19 @@ request/result contracts, digests and licence terms are unchanged.
 
 ## Organization
 
-**Notation Systems Inc** is the parent organization. Its operating divisions are:
+**Notation Systems Inc** is a scientific computing and systems engineering company developing computational instruments, software, and interactive environments for understanding and building physical and virtual systems.
+
+Its development direction connects measurement, state estimation and sensor fusion, scientific modelling, simulation, and execution, from materials and machines to interactive worlds.
+
+As the parent organization, it operates through three divisions:
 
 | Division | Focus |
 | --- | --- |
-| **Notations Gaming** | Games and interactive worlds |
-| **Notations Manufacturing** | Industrial design, materials, and manufacturing systems |
-| **Notations Laboratories** | Research, scientific computing, simulation, and experimental validation |
+| **Notations Gaming** | Games, graphics, world building, interactive environments, and gameplay simulation |
+| **Notations Manufacturing** | Design, machinery integration, process development, fabrication, and production systems |
+| **Notations Laboratories** | Research and experimental validation in scientific computing, measurement, physics and chemistry modelling, materials, and simulation |
 
-**Repository role:** **Notations Laboratories** supports scientific computing and covariance geometry research.
+**Repository role:** **Notations Laboratories**. Uncertainty Geometry computes affine-invariant distances and sampled geodesics between strictly positive-definite covariance matrices. It supplies a bounded numerical primitive for uncertainty geometry in scientific modelling and simulation. Physical use requires an appropriate model, calibration lineage, uncertainty assessment, and validation; this provider does not itself perform sensor fusion or establish estimator accuracy.
 
 **Status: bounded executable reference.** Computes affine-invariant Riemannian distance and sampled geodesics between explicitly declared symmetric positive-definite (SPD) covariance matrices. It does not establish calibration, estimator quality, physical accuracy or permission to admit a state estimate.
 
