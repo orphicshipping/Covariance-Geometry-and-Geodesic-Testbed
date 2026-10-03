@@ -21,7 +21,17 @@ metric and validation rules. Evidence, operation specifications, execution
 attempts and verification records remain distinct. Repository URLs, imports,
 request/result contracts, digests and licence terms are unchanged.
 
-Part of **Notation Systems' computational instrumentation and evidence infrastructure**.
+## Organization
+
+**Notation Systems Inc** is the parent organization. Its operating divisions are:
+
+| Division | Focus |
+| --- | --- |
+| **Notations Gaming** | Games and interactive worlds |
+| **Notations Manufacturing** | Industrial design, materials, and manufacturing systems |
+| **Notations Laboratories** | Research, scientific computing, simulation, and experimental validation |
+
+**Repository role:** **Notations Laboratories** supports scientific computing and covariance geometry research.
 
 **Status: bounded executable reference.** Computes affine-invariant Riemannian distance and sampled geodesics between explicitly declared symmetric positive-definite (SPD) covariance matrices. It does not establish calibration, estimator quality, physical accuracy or permission to admit a state estimate.
 
